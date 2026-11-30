@@ -16,6 +16,7 @@
 
 mod coupe_bande;
 mod convolution;
+mod binaire;
 mod croissance;
 mod division_fusion;
 mod egalisation;
@@ -24,10 +25,12 @@ mod fft_inverse;
 mod filtre_spectral;
 mod fourier;
 mod filtrage;
+mod freeman;
 mod gris;
 mod histogramme;
 mod interpolation;
 mod kmeans;
+mod morphologie;
 mod multiseuillage;
 mod otsu;
 mod pnm;
@@ -45,6 +48,11 @@ pub type Resultat = Result<(), Box<dyn Error>>;
 const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
     ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
+    ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),
+    ("etiquetage", binaire::executer_etiquetage, "<entrée.pgm> <sortie.ppm> <sortie.json> <4|8>"),
+    ("etiquetage-contours", binaire::executer_etiquetage_contours, "<entrée.pgm> <sortie.ppm> <sortie.json>"),
+    ("freeman", freeman::executer, "<entrée.pgm> <sortie.pgm> <sortie.json> <4|8>"),
+    ("morphologie", morphologie::executer, "<entrée.pgm> <sortie.pgm> <erosion|dilatation|ouverture|fermeture|gradient_interne|gradient_externe|gradient_morphologique> <4|8>"),
     ("seuillage", seuillage::executer, "<entrée> <sortie.pnm> <seuil>"),
     ("multiseuillage", multiseuillage::executer, "<entrée> <sortie.pnm> <seuils>"),
     ("otsu", otsu::executer, "<entrée> <sortie.pnm> <sortie.json>"),

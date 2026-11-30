@@ -131,8 +131,8 @@ ce qui permet de travailler tous en même temps. Si un lot a besoin d'une opéra
 | Fourier et filtrage spectral | Evrad | Rust | fait (`fft`, `fft-inverse`, `filtre-spectral`, `coupe-bande`, `rehaussement-spectral`) |
 | Détection de contours | Cinthia| | |
 | Segmentation | Léandre | Rust | fait |
-| Images binaires | Cabrelle | | |
-| Morphologie mathématique | Cabrelle| | |
+| Images binaires | Cabrelle | Rust | fait |
+| Morphologie mathématique | Cabrelle | Rust | fait |
 
 Chacun remplace « Membre n » par son nom et indique son langage en commençant.
 
