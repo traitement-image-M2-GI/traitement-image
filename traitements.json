@@ -31,6 +31,25 @@
       ]
     },
     {
+      "id": "profil",
+      "nom": "Profil d'intensité",
+      "chapitre": "Introduction",
+      "description": "Valeurs des pixels lus le long d'un segment (x1, y1) → (x2, y2) : une ligne, une colonne ou une oblique. Le segment est tracé en rouge sur l'image ; les points hors de l'image sont ignorés.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "profil"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "x1", "label": "Départ x1", "type": "int", "min": 0, "max": 10000, "defaut": 0 },
+        { "nom": "y1", "label": "Départ y1", "type": "int", "min": 0, "max": 10000, "defaut": 0 },
+        { "nom": "x2", "label": "Arrivée x2", "type": "int", "min": 0, "max": 10000, "defaut": 100 },
+        { "nom": "y2", "label": "Arrivée y2", "type": "int", "min": 0, "max": 10000, "defaut": 0 },
+        { "nom": "dda", "label": "Algorithme DDA", "type": "bool", "defaut": true,
+          "aide": "Coché : on avance de 1 en 1 selon l'axe le plus long, aucun pixel sauté. Décoché : on avance x de 1 en 1 ; sur une droite raide, des lignes sont sautées (une colonne donne un seul pixel)." }
+      ]
+    },
+    {
       "id": "histogramme",
       "nom": "Histogramme",
       "chapitre": "Statistiques et histogramme",

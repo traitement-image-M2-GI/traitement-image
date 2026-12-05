@@ -36,6 +36,7 @@ mod morphologie;
 mod multiseuillage;
 mod otsu;
 mod pnm;
+mod profil;
 mod rehaussement;
 mod seuillage;
 mod seuillage_local;
@@ -50,6 +51,7 @@ pub type Resultat = Result<(), Box<dyn Error>>;
 const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
     ("canaux", introduction::executer_canaux, "<entrée.ppm> <sortie.pnm> <rouge|vert|bleu> <gris|teinté>"),
     ("gris", introduction::executer_gris, "<entrée.ppm> <sortie.pgm> <luminance|moyenne>"),
+    ("profil", profil::executer, "<entrée> <sortie.pnm> <sortie.json> <x1> <y1> <x2> <y2> <dda 1|0>"),
     ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),
