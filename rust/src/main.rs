@@ -30,6 +30,7 @@ mod freeman;
 mod gris;
 mod histogramme;
 mod interpolation;
+mod introduction;
 mod kmeans;
 mod morphologie;
 mod multiseuillage;
@@ -47,6 +48,8 @@ pub type Resultat = Result<(), Box<dyn Error>>;
 
 /// Sous-commande -> (fonction, description des arguments).
 const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
+    ("canaux", introduction::executer_canaux, "<entrée.ppm> <sortie.pnm> <rouge|vert|bleu> <gris|teinté>"),
+    ("gris", introduction::executer_gris, "<entrée.ppm> <sortie.pgm> <luminance|moyenne>"),
     ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),

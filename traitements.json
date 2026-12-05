@@ -1,6 +1,36 @@
 {
   "traitements": [
     {
+      "id": "canaux",
+      "nom": "Séparation des canaux R, G, B",
+      "chapitre": "Introduction",
+      "description": "Extrait un canal d'une image couleur : une image couleur est faite de trois images R, G et B. En gris, un pixel clair contient beaucoup de cette couleur.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "canaux"],
+      "entrees": [{ "nom": "Image", "type": "couleur" }],
+      "sortie": "image",
+      "params": [
+        { "nom": "canal", "label": "Canal", "type": "choix", "options": ["rouge", "vert", "bleu"], "defaut": "rouge" },
+        { "nom": "affichage", "label": "Affichage", "type": "choix", "options": ["gris", "teinté"], "defaut": "gris",
+          "aide": "Gris : la valeur du canal en niveaux de gris (clair = beaucoup de cette couleur). Teinté : seule la couleur du canal est gardée, ex. (R, 0, 0)." }
+      ]
+    },
+    {
+      "id": "gris",
+      "nom": "Conversion en niveaux de gris",
+      "chapitre": "Introduction",
+      "description": "Une valeur par pixel à partir de R, G, B. Luminance : Y = 0,299 R + 0,587 G + 0,114 B (sensibilité de l'œil). Moyenne : (R + G + B) / 3.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "gris"],
+      "entrees": [{ "nom": "Image", "type": "couleur" }],
+      "sortie": "image",
+      "params": [
+        { "nom": "methode", "label": "Méthode", "type": "choix", "options": ["luminance", "moyenne"], "defaut": "luminance" }
+      ]
+    },
+    {
       "id": "histogramme",
       "nom": "Histogramme",
       "chapitre": "Statistiques et histogramme",
