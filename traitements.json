@@ -97,6 +97,64 @@
       ]
     },
     {
+      "id": "etirement",
+      "nom": "Étirement linéaire (correction de dynamique)",
+      "chapitre": "Amélioration du contraste",
+      "description": "Étire la dynamique [min, max] de l'image sur [0, 255] : T(v) = 255 × (v − min) / (max − min). Sans effet si l'image a déjà un pixel à 0 et un à 255. En couleur, même table pour R, G, B.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "etirement"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json"
+    },
+    {
+      "id": "saturation",
+      "nom": "Linéaire avec saturation",
+      "chapitre": "Amélioration du contraste",
+      "description": "Étire [Smin, Smax] sur [0, 255] : T(v) = 255 × (v − Smin) / (Smax − Smin). Les valeurs sous Smin deviennent 0, au-dessus de Smax 255 (saturées).",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "saturation"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "smin", "label": "Smin", "type": "int", "min": 0, "max": 255, "defaut": 50 },
+        { "nom": "smax", "label": "Smax", "type": "int", "min": 0, "max": 255, "defaut": 200,
+          "aide": "Il faut Smin < Smax. Le cours conseille min ≤ Smin < Smax ≤ max (dynamique lue avec le traitement Histogramme)." }
+      ]
+    },
+    {
+      "id": "morceaux",
+      "nom": "Linéaire par morceaux",
+      "chapitre": "Amélioration du contraste",
+      "description": "Ligne brisée passant par (0, 0), les points choisis (r, s) puis (255, 255) ; entre deux points, une droite. Pente > 1 : plus de contraste ; pente < 1 : moins.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "morceaux"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "points", "label": "Points r,s", "type": "liste", "defaut": "64,32,192,224",
+          "aide": "Couples « r,s » à r croissants, ex. 64,32,192,224 (diapo 15) ou 100,0,110,200,130,255 (diapo 14). Deux r égaux font une marche : 128,0,128,255 est un seuillage." }
+      ]
+    },
+    {
+      "id": "non-lineaire",
+      "nom": "Transformation non linéaire",
+      "chapitre": "Amélioration du contraste",
+      "description": "Gamma : 255 × (v/255)^γ (γ < 1 éclaircit, γ > 1 assombrit). Logarithme : 255 × ln(1+v) / ln(256). Exponentielle : 256^(v/255) − 1. Négatif : 255 − v.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "non-lineaire"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "fonction", "label": "Fonction", "type": "choix", "options": ["gamma", "logarithme", "exponentielle", "négatif"], "defaut": "gamma" },
+        { "nom": "gamma", "label": "γ (gamma)", "type": "float", "min": 0.1, "max": 5, "pas": 0.1, "defaut": 0.5,
+          "aide": "Utilisé seulement avec la fonction gamma." }
+      ]
+    },
+    {
       "id": "egalisation",
       "nom": "Égalisation d'histogramme",
       "chapitre": "Amélioration du contraste",

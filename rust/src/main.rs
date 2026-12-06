@@ -32,6 +32,7 @@ mod histogramme;
 mod interpolation;
 mod introduction;
 mod kmeans;
+mod lut;
 mod morphologie;
 mod multiseuillage;
 mod otsu;
@@ -57,6 +58,10 @@ const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
     ("quantification-niveaux", quantification::executer_niveaux, "<entrée> <sortie.pnm> <sortie.json> <bits 1..8>"),
     ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json> <nombre H(k)|normalisé P(k)|cumulé C(k)>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
+    ("etirement", lut::executer_etirement, "<entrée> <sortie.pnm> <sortie.json>"),
+    ("saturation", lut::executer_saturation, "<entrée> <sortie.pnm> <sortie.json> <Smin> <Smax>"),
+    ("morceaux", lut::executer_morceaux, "<entrée> <sortie.pnm> <sortie.json> <r1,s1,r2,s2,…>"),
+    ("non-lineaire", lut::executer_non_lineaire, "<entrée> <sortie.pnm> <sortie.json> <gamma|logarithme|exponentielle|négatif> <γ>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),
     ("etiquetage", binaire::executer_etiquetage, "<entrée.pgm> <sortie.ppm> <sortie.json> <4|8>"),
     ("etiquetage-contours", binaire::executer_etiquetage_contours, "<entrée.pgm> <sortie.ppm> <sortie.json>"),
