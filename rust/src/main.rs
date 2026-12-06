@@ -37,6 +37,7 @@ mod multiseuillage;
 mod otsu;
 mod pnm;
 mod profil;
+mod quantification;
 mod rehaussement;
 mod seuillage;
 mod seuillage_local;
@@ -52,6 +53,8 @@ const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
     ("canaux", introduction::executer_canaux, "<entrée.ppm> <sortie.pnm> <rouge|vert|bleu> <gris|teinté>"),
     ("gris", introduction::executer_gris, "<entrée.ppm> <sortie.pgm> <luminance|moyenne>"),
     ("profil", profil::executer, "<entrée> <sortie.pnm> <sortie.json> <x1> <y1> <x2> <y2> <dda 1|0>"),
+    ("quantification-spatiale", quantification::executer_spatiale, "<entrée> <sortie.pnm> <taille du bloc> <échantillonnage|moyenne> <haut gauche|centre|bas droite>"),
+    ("quantification-niveaux", quantification::executer_niveaux, "<entrée> <sortie.pnm> <sortie.json> <bits 1..8>"),
     ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),

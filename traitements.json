@@ -50,6 +50,38 @@
       ]
     },
     {
+      "id": "quantification-spatiale",
+      "nom": "Quantification spatiale",
+      "chapitre": "Introduction",
+      "description": "Réduit la résolution : chaque bloc de k × k pixels devient un seul pixel, l'image passe de M × N à M/k × N/k. Échantillonnage : on garde un pixel du bloc. Moyenne : moyenne des pixels du bloc.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "quantification-spatiale"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image",
+      "params": [
+        { "nom": "taille", "label": "Taille du bloc", "type": "int", "min": 1, "max": 64, "defaut": 4 },
+        { "nom": "methode", "label": "Méthode", "type": "choix", "options": ["échantillonnage", "moyenne"], "defaut": "échantillonnage" },
+        { "nom": "position", "label": "Pixel gardé", "type": "choix", "options": ["haut gauche", "centre", "bas droite"], "defaut": "haut gauche",
+          "aide": "Uniquement pour l'échantillonnage (ignoré avec la moyenne). Sur des détails plus fins que le bloc, le résultat change selon le pixel gardé : c'est le repliement (aliasing)." }
+      ]
+    },
+    {
+      "id": "quantification-niveaux",
+      "nom": "Quantification des niveaux de gris",
+      "chapitre": "Introduction",
+      "description": "Réduit le nombre de niveaux : K bits par pixel donnent L = 2^K niveaux. [0, 255] est découpé en L intervalles égaux ; chaque pixel prend le niveau de son intervalle (de 0 à 255). En couleur, chaque canal est quantifié.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "quantification-niveaux"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "bits", "label": "Bits par pixel", "type": "int", "min": 1, "max": 8, "defaut": 3,
+          "aide": "8 : image inchangée (256 niveaux). 1 : 2 niveaux, c'est un seuillage à 128." }
+      ]
+    },
+    {
       "id": "histogramme",
       "nom": "Histogramme",
       "chapitre": "Statistiques et histogramme",
