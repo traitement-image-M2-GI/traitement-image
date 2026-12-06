@@ -35,6 +35,7 @@ mod kmeans;
 mod lut;
 mod morphologie;
 mod multiseuillage;
+mod operations;
 mod otsu;
 mod pnm;
 mod profil;
@@ -62,6 +63,9 @@ const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
     ("saturation", lut::executer_saturation, "<entrée> <sortie.pnm> <sortie.json> <Smin> <Smax>"),
     ("morceaux", lut::executer_morceaux, "<entrée> <sortie.pnm> <sortie.json> <r1,s1,r2,s2,…>"),
     ("non-lineaire", lut::executer_non_lineaire, "<entrée> <sortie.pnm> <sortie.json> <gamma|logarithme|exponentielle|négatif> <γ>"),
+    ("operation", operations::executer_operation, "<A> <B> <sortie.pnm> <sortie.json> <ET|OU|A + B|A - B|B - A||A - B|>"),
+    ("moyenne-ponderee", operations::executer_moyenne, "<A> <B> <sortie.pnm> <sortie.json> <a> <b>"),
+    ("multiplication", operations::executer_multiplication, "<entrée> <sortie.pnm> <sortie.json> <ratio>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),
     ("etiquetage", binaire::executer_etiquetage, "<entrée.pgm> <sortie.ppm> <sortie.json> <4|8>"),
     ("etiquetage-contours", binaire::executer_etiquetage_contours, "<entrée.pgm> <sortie.ppm> <sortie.json>"),

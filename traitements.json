@@ -169,6 +169,51 @@
       ]
     },
     {
+      "id": "operation",
+      "nom": "Opérations sur deux images",
+      "chapitre": "Opérations sur les images",
+      "description": "Pixel à pixel, images de même taille. ET / OU : bit à bit (avec un masque 0/255, ET garde l'image là où le masque est blanc). A + B saturée à 255 ; A − B et B − A bornées à 0 ; |A − B| différence absolue.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "operation"],
+      "entrees": [{ "nom": "Image A (F)", "type": "tous" }, { "nom": "Image B (G)", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "operation", "label": "Opération", "type": "choix", "options": ["ET", "OU", "A + B", "A - B", "B - A", "|A - B|"], "defaut": "A + B",
+          "aide": "|A − B| (hors cours) voit les changements dans les deux sens : utile pour la détection de mouvement." }
+      ]
+    },
+    {
+      "id": "moyenne-ponderee",
+      "nom": "Moyenne pondérée",
+      "chapitre": "Opérations sur les images",
+      "description": "R = a × A + b × B, pixel à pixel (images de même taille). Avec a + b = 1, fondu des deux images (diapo 30) ; au-delà, saturation à 255.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "moyenne-ponderee"],
+      "entrees": [{ "nom": "Image A (F)", "type": "tous" }, { "nom": "Image B (G)", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "a", "label": "a (poids de A)", "type": "float", "min": 0, "max": 2, "pas": 0.05, "defaut": 0.5 },
+        { "nom": "b", "label": "b (poids de B)", "type": "float", "min": 0, "max": 2, "pas": 0.05, "defaut": 0.5,
+          "aide": "a + b = 1 pour une vraie moyenne (le résultat reste dans [0, 255])." }
+      ]
+    },
+    {
+      "id": "multiplication",
+      "nom": "Multiplication par un facteur",
+      "chapitre": "Opérations sur les images",
+      "description": "S = min(F × ratio ; 255). Ratio > 1 : plus clair et plus contrasté, les clairs saturent en blanc ; ratio < 1 : plus sombre. (La diapo 29 écrit « Max » : coquille.)",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "multiplication"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "ratio", "label": "Ratio", "type": "float", "min": 0, "max": 5, "pas": 0.1, "defaut": 1.5 }
+      ]
+    },
+    {
       "id": "distances",
       "nom": "Cartes de distance D4 / D8",
       "chapitre": "Images binaires",
