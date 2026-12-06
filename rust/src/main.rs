@@ -55,7 +55,7 @@ const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
     ("profil", profil::executer, "<entrée> <sortie.pnm> <sortie.json> <x1> <y1> <x2> <y2> <dda 1|0>"),
     ("quantification-spatiale", quantification::executer_spatiale, "<entrée> <sortie.pnm> <taille du bloc> <échantillonnage|moyenne> <haut gauche|centre|bas droite>"),
     ("quantification-niveaux", quantification::executer_niveaux, "<entrée> <sortie.pnm> <sortie.json> <bits 1..8>"),
-    ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json>"),
+    ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json> <nombre H(k)|normalisé P(k)|cumulé C(k)>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),
     ("etiquetage", binaire::executer_etiquetage, "<entrée.pgm> <sortie.ppm> <sortie.json> <4|8>"),

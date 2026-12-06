@@ -85,11 +85,16 @@
       "id": "histogramme",
       "nom": "Histogramme",
       "chapitre": "Statistiques et histogramme",
-      "description": "Histogramme des niveaux de gris, ou de chaque canal R, G, B. Donne aussi la luminance (moyenne), le contraste (écart-type) et la dynamique (min, max).",
+      "description": "Histogramme des niveaux de gris, ou de chaque canal R, G, B : H(k) nombre de pixels, P(k) = H(k) / Nbp normalisé, C(k) = P(0) + … + P(k) cumulé. Donne aussi la luminance (moyenne), le contraste (écart-type), la dynamique (min, max) et la médiane.",
+      "auteur": "Ruhtra",
       "langage": "Rust",
       "commande": ["rust/target/release/traitements", "histogramme"],
       "entrees": [{ "nom": "Image", "type": "tous" }],
-      "sortie": "json"
+      "sortie": "json",
+      "params": [
+        { "nom": "type", "label": "Courbe", "type": "choix", "options": ["nombre H(k)", "normalisé P(k)", "cumulé C(k)"], "defaut": "nombre H(k)",
+          "aide": "H(k) : nombre de pixels de valeur k. P(k) : proportion (entre 0 et 1, total 1). C(k) : proportion de pixels ≤ k, de 0 à 1 ; c'est la table de l'égalisation (× 255)." }
+      ]
     },
     {
       "id": "egalisation",
