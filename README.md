@@ -119,10 +119,10 @@ ce qui permet de travailler tous en même temps. Si un lot a besoin d'une opéra
 | Serveur | Ruhtra | Python | fait |
 | Interface web | Ruhtra | HTML/CSS/JS | fait |
 | Entrées / sorties PGM-PPM | Ruhtra | Rust | fait (`rust/src/pnm.rs`) |
-| Introduction (canaux, gris, profil, quantification) | Ruhtra | | |
-| Statistiques et histogramme | Ruhtra | Rust | en cours |
-| Amélioration du contraste | Ruhtra | Rust | en cours (égalisation) |
-| Opérations sur images | Ruhtra | | |
+| Introduction (canaux, gris, profil, quantification) | Ruhtra | Rust | fait (`introduction.rs`, `profil.rs`, `quantification.rs` : canaux R, G, B, conversion en gris, profil d'intensité, quantification spatiale et des niveaux) |
+| Statistiques et histogramme | Ruhtra | Rust | fait (`histogramme.rs` : histogramme H, normalisé P, cumulé C, luminance, contraste, dynamique, médiane) |
+| Amélioration du contraste | Ruhtra | Rust | fait (`lut.rs`, `egalisation.rs` : étirement, saturation, par morceaux, gamma / log / exp / négatif, égalisation globale et locale) |
+| Opérations sur images | Ruhtra | Rust | fait (`operations.rs` : ET, OU, addition, soustraction, différence absolue, moyenne pondérée, multiplication) |
 | Interpolation | Naomi | Rust | fait (`interpolation.rs` : plus proche voisin, bilinéaire, bicubique) |
 | Convolution et filtrage spatial | Naomi | Rust | fait (`convolution.rs`, `filtrage.rs` : convolution, moyenneur, gaussien, passe-haut, médian, min, max, poivre et sel) |
 | Fourier et filtrage spectral | Evrad | Rust | fait (`fft`, `fft-inverse`, `filtre-spectral`, `coupe-bande`, `rehaussement-spectral`) |
@@ -130,8 +130,6 @@ ce qui permet de travailler tous en même temps. Si un lot a besoin d'une opéra
 | Segmentation | Léandre | Rust | fait |
 | Images binaires | Cabrelle | Rust | fait |
 | Morphologie mathématique | Cabrelle | Rust | fait |
-
-Chacun remplace « Membre n » par son nom et indique son langage en commençant.
 
 ---
 
