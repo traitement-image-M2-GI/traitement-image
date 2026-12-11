@@ -30,11 +30,16 @@ mod freeman;
 mod gris;
 mod histogramme;
 mod interpolation;
+mod introduction;
 mod kmeans;
+mod lut;
 mod morphologie;
 mod multiseuillage;
+mod operations;
 mod otsu;
 mod pnm;
+mod profil;
+mod quantification;
 mod rehaussement;
 mod seuillage;
 mod seuillage_local;
@@ -47,8 +52,20 @@ pub type Resultat = Result<(), Box<dyn Error>>;
 
 /// Sous-commande -> (fonction, description des arguments).
 const TRAITEMENTS: &[(&str, fn(&[String]) -> Resultat, &str)] = &[
-    ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json>"),
+    ("canaux", introduction::executer_canaux, "<entrée.ppm> <sortie.pnm> <rouge|vert|bleu> <gris|teinté>"),
+    ("gris", introduction::executer_gris, "<entrée.ppm> <sortie.pgm> <luminance|moyenne>"),
+    ("profil", profil::executer, "<entrée> <sortie.pnm> <sortie.json> <x1> <y1> <x2> <y2> <dda 1|0>"),
+    ("quantification-spatiale", quantification::executer_spatiale, "<entrée> <sortie.pnm> <taille du bloc> <échantillonnage|moyenne> <haut gauche|centre|bas droite>"),
+    ("quantification-niveaux", quantification::executer_niveaux, "<entrée> <sortie.pnm> <sortie.json> <bits 1..8>"),
+    ("histogramme", histogramme::executer, "<entrée.pgm|ppm> <sortie.json> <nombre H(k)|normalisé P(k)|cumulé C(k)>"),
     ("egalisation", egalisation::executer, "<entrée.pgm> <sortie.pgm> <globale|locale> <fenêtre>"),
+    ("etirement", lut::executer_etirement, "<entrée> <sortie.pnm> <sortie.json>"),
+    ("saturation", lut::executer_saturation, "<entrée> <sortie.pnm> <sortie.json> <Smin> <Smax>"),
+    ("morceaux", lut::executer_morceaux, "<entrée> <sortie.pnm> <sortie.json> <r1,s1,r2,s2,…>"),
+    ("non-lineaire", lut::executer_non_lineaire, "<entrée> <sortie.pnm> <sortie.json> <gamma|logarithme|exponentielle|négatif> <γ>"),
+    ("operation", operations::executer_operation, "<A> <B> <sortie.pnm> <sortie.json> <ET|OU|A + B|A - B|B - A||A - B|>"),
+    ("moyenne-ponderee", operations::executer_moyenne, "<A> <B> <sortie.pnm> <sortie.json> <a> <b>"),
+    ("multiplication", operations::executer_multiplication, "<entrée> <sortie.pnm> <sortie.json> <ratio>"),
     ("distances", binaire::executer_distances, "<entrée.pgm> <sortie.pgm> <D4|D8> <germe x> <germe y>"),
     ("etiquetage", binaire::executer_etiquetage, "<entrée.pgm> <sortie.ppm> <sortie.json> <4|8>"),
     ("etiquetage-contours", binaire::executer_etiquetage_contours, "<entrée.pgm> <sortie.ppm> <sortie.json>"),

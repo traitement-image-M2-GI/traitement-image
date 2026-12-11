@@ -1,14 +1,158 @@
 {
   "traitements": [
     {
+      "id": "canaux",
+      "nom": "Séparation des canaux R, G, B",
+      "chapitre": "Introduction",
+      "description": "Extrait un canal d'une image couleur : une image couleur est faite de trois images R, G et B. En gris, un pixel clair contient beaucoup de cette couleur.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "canaux"],
+      "entrees": [{ "nom": "Image", "type": "couleur" }],
+      "sortie": "image",
+      "params": [
+        { "nom": "canal", "label": "Canal", "type": "choix", "options": ["rouge", "vert", "bleu"], "defaut": "rouge" },
+        { "nom": "affichage", "label": "Affichage", "type": "choix", "options": ["gris", "teinté"], "defaut": "gris",
+          "aide": "Gris : la valeur du canal en niveaux de gris (clair = beaucoup de cette couleur). Teinté : seule la couleur du canal est gardée, ex. (R, 0, 0)." }
+      ]
+    },
+    {
+      "id": "gris",
+      "nom": "Conversion en niveaux de gris",
+      "chapitre": "Introduction",
+      "description": "Une valeur par pixel à partir de R, G, B. Luminance : Y = 0,299 R + 0,587 G + 0,114 B (sensibilité de l'œil). Moyenne : (R + G + B) / 3.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "gris"],
+      "entrees": [{ "nom": "Image", "type": "couleur" }],
+      "sortie": "image",
+      "params": [
+        { "nom": "methode", "label": "Méthode", "type": "choix", "options": ["luminance", "moyenne"], "defaut": "luminance" }
+      ]
+    },
+    {
+      "id": "profil",
+      "nom": "Profil d'intensité",
+      "chapitre": "Introduction",
+      "description": "Valeurs des pixels lus le long d'un segment (x1, y1) → (x2, y2) : une ligne, une colonne ou une oblique. Le segment est tracé en rouge sur l'image ; les points hors de l'image sont ignorés.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "profil"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "x1", "label": "Départ x1", "type": "int", "min": 0, "max": 10000, "defaut": 0 },
+        { "nom": "y1", "label": "Départ y1", "type": "int", "min": 0, "max": 10000, "defaut": 0 },
+        { "nom": "x2", "label": "Arrivée x2", "type": "int", "min": 0, "max": 10000, "defaut": 100 },
+        { "nom": "y2", "label": "Arrivée y2", "type": "int", "min": 0, "max": 10000, "defaut": 0 },
+        { "nom": "dda", "label": "Algorithme DDA", "type": "bool", "defaut": true,
+          "aide": "Coché : on avance de 1 en 1 selon l'axe le plus long, aucun pixel sauté. Décoché : on avance x de 1 en 1 ; sur une droite raide, des lignes sont sautées (une colonne donne un seul pixel)." }
+      ]
+    },
+    {
+      "id": "quantification-spatiale",
+      "nom": "Quantification spatiale",
+      "chapitre": "Introduction",
+      "description": "Réduit la résolution : chaque bloc de k × k pixels devient un seul pixel, l'image passe de M × N à M/k × N/k. Échantillonnage : on garde un pixel du bloc. Moyenne : moyenne des pixels du bloc.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "quantification-spatiale"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image",
+      "params": [
+        { "nom": "taille", "label": "Taille du bloc", "type": "int", "min": 1, "max": 64, "defaut": 4 },
+        { "nom": "methode", "label": "Méthode", "type": "choix", "options": ["échantillonnage", "moyenne"], "defaut": "échantillonnage" },
+        { "nom": "position", "label": "Pixel gardé", "type": "choix", "options": ["haut gauche", "centre", "bas droite"], "defaut": "haut gauche",
+          "aide": "Uniquement pour l'échantillonnage (ignoré avec la moyenne). Sur des détails plus fins que le bloc, le résultat change selon le pixel gardé : c'est le repliement (aliasing)." }
+      ]
+    },
+    {
+      "id": "quantification-niveaux",
+      "nom": "Quantification des niveaux de gris",
+      "chapitre": "Introduction",
+      "description": "Réduit le nombre de niveaux : K bits par pixel donnent L = 2^K niveaux. [0, 255] est découpé en L intervalles égaux ; chaque pixel prend le niveau de son intervalle (de 0 à 255). En couleur, chaque canal est quantifié.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "quantification-niveaux"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "bits", "label": "Bits par pixel", "type": "int", "min": 1, "max": 8, "defaut": 3,
+          "aide": "8 : image inchangée (256 niveaux). 1 : 2 niveaux, c'est un seuillage à 128." }
+      ]
+    },
+    {
       "id": "histogramme",
       "nom": "Histogramme",
       "chapitre": "Statistiques et histogramme",
-      "description": "Histogramme des niveaux de gris, ou de chaque canal R, G, B. Donne aussi la luminance (moyenne), le contraste (écart-type) et la dynamique (min, max).",
+      "description": "Histogramme des niveaux de gris, ou de chaque canal R, G, B : H(k) nombre de pixels, P(k) = H(k) / Nbp normalisé, C(k) = P(0) + … + P(k) cumulé. Donne aussi la luminance (moyenne), le contraste (écart-type), la dynamique (min, max) et la médiane.",
+      "auteur": "Ruhtra",
       "langage": "Rust",
       "commande": ["rust/target/release/traitements", "histogramme"],
       "entrees": [{ "nom": "Image", "type": "tous" }],
-      "sortie": "json"
+      "sortie": "json",
+      "params": [
+        { "nom": "type", "label": "Courbe", "type": "choix", "options": ["nombre H(k)", "normalisé P(k)", "cumulé C(k)"], "defaut": "nombre H(k)",
+          "aide": "H(k) : nombre de pixels de valeur k. P(k) : proportion (entre 0 et 1, total 1). C(k) : proportion de pixels ≤ k, de 0 à 1 ; c'est la table de l'égalisation (× 255)." }
+      ]
+    },
+    {
+      "id": "etirement",
+      "nom": "Étirement linéaire (correction de dynamique)",
+      "chapitre": "Amélioration du contraste",
+      "description": "Étire la dynamique [min, max] de l'image sur [0, 255] : T(v) = 255 × (v − min) / (max − min). Sans effet si l'image a déjà un pixel à 0 et un à 255. En couleur, même table pour R, G, B.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "etirement"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json"
+    },
+    {
+      "id": "saturation",
+      "nom": "Linéaire avec saturation",
+      "chapitre": "Amélioration du contraste",
+      "description": "Étire [Smin, Smax] sur [0, 255] : T(v) = 255 × (v − Smin) / (Smax − Smin). Les valeurs sous Smin deviennent 0, au-dessus de Smax 255 (saturées).",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "saturation"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "smin", "label": "Smin", "type": "int", "min": 0, "max": 255, "defaut": 50 },
+        { "nom": "smax", "label": "Smax", "type": "int", "min": 0, "max": 255, "defaut": 200,
+          "aide": "Il faut Smin < Smax. Le cours conseille min ≤ Smin < Smax ≤ max (dynamique lue avec le traitement Histogramme)." }
+      ]
+    },
+    {
+      "id": "morceaux",
+      "nom": "Linéaire par morceaux",
+      "chapitre": "Amélioration du contraste",
+      "description": "Ligne brisée passant par (0, 0), les points choisis (r, s) puis (255, 255) ; entre deux points, une droite. Pente > 1 : plus de contraste ; pente < 1 : moins.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "morceaux"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "points", "label": "Points r,s", "type": "liste", "defaut": "64,32,192,224",
+          "aide": "Couples « r,s » à r croissants, ex. 64,32,192,224 (diapo 15) ou 100,0,110,200,130,255 (diapo 14). Deux r égaux font une marche : 128,0,128,255 est un seuillage." }
+      ]
+    },
+    {
+      "id": "non-lineaire",
+      "nom": "Transformation non linéaire",
+      "chapitre": "Amélioration du contraste",
+      "description": "Gamma : 255 × (v/255)^γ (γ < 1 éclaircit, γ > 1 assombrit). Logarithme : 255 × ln(1+v) / ln(256). Exponentielle : 256^(v/255) − 1. Négatif : 255 − v.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "non-lineaire"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "fonction", "label": "Fonction", "type": "choix", "options": ["gamma", "logarithme", "exponentielle", "négatif"], "defaut": "gamma" },
+        { "nom": "gamma", "label": "γ (gamma)", "type": "float", "min": 0.1, "max": 5, "pas": 0.1, "defaut": 0.5,
+          "aide": "Utilisé seulement avec la fonction gamma." }
+      ]
     },
     {
       "id": "egalisation",
@@ -22,6 +166,51 @@
       "params": [
         { "nom": "mode", "label": "Mode", "type": "choix", "options": ["globale", "locale"], "defaut": "globale" },
         { "nom": "fenetre", "label": "Fenêtre (mode locale)", "type": "int", "min": 3, "max": 31, "pas": 2, "defaut": 7 }
+      ]
+    },
+    {
+      "id": "operation",
+      "nom": "Opérations sur deux images",
+      "chapitre": "Opérations sur les images",
+      "description": "Pixel à pixel, images de même taille. ET / OU : bit à bit (avec un masque 0/255, ET garde l'image là où le masque est blanc). A + B saturée à 255 ; A − B et B − A bornées à 0 ; |A − B| différence absolue.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "operation"],
+      "entrees": [{ "nom": "Image A (F)", "type": "tous" }, { "nom": "Image B (G)", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "operation", "label": "Opération", "type": "choix", "options": ["ET", "OU", "A + B", "A - B", "B - A", "|A - B|"], "defaut": "A + B",
+          "aide": "|A − B| (hors cours) voit les changements dans les deux sens : utile pour la détection de mouvement." }
+      ]
+    },
+    {
+      "id": "moyenne-ponderee",
+      "nom": "Moyenne pondérée",
+      "chapitre": "Opérations sur les images",
+      "description": "R = a × A + b × B, pixel à pixel (images de même taille). Avec a + b = 1, fondu des deux images (diapo 30) ; au-delà, saturation à 255.",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "moyenne-ponderee"],
+      "entrees": [{ "nom": "Image A (F)", "type": "tous" }, { "nom": "Image B (G)", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "a", "label": "a (poids de A)", "type": "float", "min": 0, "max": 2, "pas": 0.05, "defaut": 0.5 },
+        { "nom": "b", "label": "b (poids de B)", "type": "float", "min": 0, "max": 2, "pas": 0.05, "defaut": 0.5,
+          "aide": "a + b = 1 pour une vraie moyenne (le résultat reste dans [0, 255])." }
+      ]
+    },
+    {
+      "id": "multiplication",
+      "nom": "Multiplication par un facteur",
+      "chapitre": "Opérations sur les images",
+      "description": "S = min(F × ratio ; 255). Ratio > 1 : plus clair et plus contrasté, les clairs saturent en blanc ; ratio < 1 : plus sombre. (La diapo 29 écrit « Max » : coquille.)",
+      "auteur": "Ruhtra",
+      "langage": "Rust",
+      "commande": ["rust/target/release/traitements", "multiplication"],
+      "entrees": [{ "nom": "Image", "type": "tous" }],
+      "sortie": "image+json",
+      "params": [
+        { "nom": "ratio", "label": "Ratio", "type": "float", "min": 0, "max": 5, "pas": 0.1, "defaut": 1.5 }
       ]
     },
     {
